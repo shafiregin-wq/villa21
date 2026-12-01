@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Uzbek Boys</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F6F0E4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1424" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Uzbek Boys">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<script>try{var t=localStorage.getItem("ub.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+/* Layout: iPhone app shell with an Uzbek look (lapis blue, turquoise and gold tile stars, the flag's stripes).
+   Grouped cards on a warm sand background, 3 bottom tabs, floating Add Expense button, slide-up sheets. */
+:root{
+  --bg:#F6F0E4; --card:#FFFFFF; --fill:#ECE4D3; --ink:#14213D; --muted:#6E685B; --sep:rgba(20,33,61,.14);
+  --primary:#0B2F63; --primary-ink:#FFFFFF; --pos:#16844A; --neg:#C8102E; --gold:#E0AE45; --teal:#1C9AB0; --dot:#1EB53A;
+  --scrim:rgba(0,0,0,.35);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
+  --round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A1424; --card:#14223A; --fill:#22314D; --ink:#F4EEE0; --muted:#A3A9B6; --sep:rgba(160,175,200,.25);
+  --primary:#E0AE45; --primary-ink:#0A1424; --pos:#4CD07D; --neg:#FF6B6B; --dot:#30D158;
+  --scrim:rgba(0,0,0,.55); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A1424; --card:#14223A; --fill:#22314D; --ink:#F4EEE0; --muted:#A3A9B6; --sep:rgba(160,175,200,.25);
+  --primary:#E0AE45; --primary-ink:#0A1424; --pos:#4CD07D; --neg:#FF6B6B; --dot:#30D158;
+  --scrim:rgba(0,0,0,.55); color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 var(--font);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 calc(170px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+body.locked{overflow:hidden}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
+h1{font-size:2rem} h2{font-size:1.25rem} h3{font-size:1.05rem}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--muted)} .pos{color:var(--pos)} .neg{color:var(--neg)}
+.small{font-size:.88rem}
+.cap{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;padding:0 4px 8px}
+
+/* Brand */
+.badge{display:inline-block;width:38px;height:38px;border-radius:50%;flex:none;vertical-align:middle}
+.badge.lg{width:120px;height:120px;box-shadow:0 10px 30px rgba(11,47,99,.3)}
+.badge.sm{width:28px;height:28px;margin-right:10px}
+/* The Uzbek flag's stripes: blue, white, green with thin red lines */
+.flag{height:8px;border-radius:4px;background:linear-gradient(#0099B5 0 31%,#CE1126 31% 37%,#FFFFFF 37% 63%,#CE1126 63% 69%,#1EB53A 69%);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12)}
+.onb .flag{width:120px;margin:0 auto}
+.pattern{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='none' stroke='%23E0AE45' stroke-opacity='.28' stroke-width='1.2'%3E%3Crect x='14' y='14' width='16' height='16'/%3E%3Crect x='14' y='14' width='16' height='16' transform='rotate(45 22 22)'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='44' cy='0' r='3'/%3E%3Ccircle cx='0' cy='44' r='3'/%3E%3Ccircle cx='44' cy='44' r='3'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(140deg,#0B2F63 0%,#164E92 62%,#1C7FA8 100%)}
+
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:1.15rem;letter-spacing:-.02em}
+.sync{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--dot)}
+.sync.wait i{background:#FF9F0A}
+main{display:flex;flex-direction:column;gap:22px;padding-top:8px}
+
+/* Cards & lists */
+.card{background:var(--card);border-radius:16px;padding:16px}
+.group{background:var(--card);border-radius:16px;overflow:hidden}
+.cell{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;position:relative;width:100%;background:none;border:0;text-align:left;color:inherit}
+.group .cell + .cell::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.cell.emoji-cell + .cell.emoji-cell::before{left:64px}
+button.cell:active{background:var(--fill)}
+.cell-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cell-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell-sub{font-size:.85rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell-end{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.cell-end .aed{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.emo{width:38px;height:38px;border-radius:11px;background:var(--fill);display:grid;place-items:center;font-size:1.25rem;flex:none}
+.chev{color:var(--muted);flex:none}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 8px}
+.sec-head h2{font-size:1.2rem}
+.link{border:0;background:none;color:var(--ink);font-weight:600;padding:6px 0;text-decoration:underline;text-underline-offset:3px;font-size:.95rem}
+
+/* Home */
+.hero{border-radius:20px;padding:18px;color:#fff;display:flex;flex-direction:column;gap:4px;border:0;text-align:left;width:100%;box-shadow:0 10px 28px rgba(11,47,99,.25)}
+.hero .lbl-top{font-size:.88rem;opacity:.85;font-weight:600}
+.hero .total{font:700 2.3rem/1.1 var(--round);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hero .aed-line{font-size:.95rem;color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.hero .parts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.hero .part{background:rgba(255,255,255,.12);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:1px}
+.hero .part span{font-size:.75rem;opacity:.85;font-weight:600}
+.hero .part b{font-variant-numeric:tabular-nums;font-size:1rem}
+.hero .cat-line{color:rgba(255,255,255,.85)}
+.hero .cat-line b{color:#fff}
+.bal{display:flex;flex-direction:column;gap:6px}
+.bal .amt{font:700 1.6rem/1.15 var(--round);letter-spacing:-.02em}
+.bal .aed{font-size:.88rem;color:var(--muted);font-weight:600}
+.owe{display:flex;flex-direction:column;gap:8px;padding:12px 16px;position:relative}
+.group .owe + .owe::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.owe-row{display:flex;align-items:center;gap:10px;min-height:36px}
+.owe-names{flex:1;min-width:0;font-weight:600}
+.owe-names span{color:var(--muted);font-weight:500;margin:0 4px}
+.owe-amt{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.owe-amt small{font-weight:500;color:var(--muted);font-size:.75rem}
+.paid-btn{border:0;background:var(--fill);color:var(--ink);font-weight:600;font-size:.85rem;border-radius:999px;padding:8px 12px;min-height:36px}
+.square{display:flex;align-items:center;gap:10px;padding:16px;color:var(--muted)}
+
+/* Floating add button */
+.add-fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:31;width:min(calc(100% - 32px),420px);border:0;border-radius:16px;background:var(--primary);color:var(--primary-ink);font-weight:700;font-size:1.1rem;min-height:56px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.add-fab:active{transform:translateX(-50%) scale(.98)}
+
+/* Tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:.5px solid var(--sep);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs-in{display:grid;grid-template-columns:repeat(3,1fr);max-width:500px;margin:0 auto}
+.tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 6px;font-size:.7rem;font-weight:600;color:var(--muted);min-height:52px}
+.tab[aria-current="page"]{color:var(--teal)}
+.tab svg{width:26px;height:26px}
+
+/* Segmented control */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:none;border-radius:8px;min-height:36px;font-weight:600;font-size:.92rem;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{background:#3A4A68}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{background:#3A4A68}}
+
+.trip-head{display:flex;flex-direction:column;gap:2px;text-align:center;padding:4px 0}
+.trip-head b{font:700 1.7rem/1.15 var(--round);font-variant-numeric:tabular-nums}
+.day{font-size:.82rem;font-weight:600;color:var(--muted);padding:14px 4px 8px;text-transform:uppercase;letter-spacing:.04em}
+.empty{text-align:center;color:var(--muted);padding:32px 16px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.empty .big-emo{font-size:2.4rem}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:46px;align-items:center;padding:8px 16px;position:relative}
+.group .kv + .kv::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.kv b{font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--fill);border-radius:3px;overflow:hidden;margin:-4px 16px 10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#1B5AA6);border-radius:3px}
+.person{display:flex;align-items:center;gap:12px;padding:12px 16px;position:relative}
+.group .person + .person::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:.95rem}
+
+/* Forms */
+.field{display:flex;flex-direction:column;gap:8px}
+.lbl{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;padding:0 4px;display:flex;justify-content:space-between;align-items:baseline}
+.lbl em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500}
+.inp{width:100%;border:0;background:var(--card);border-radius:12px;padding:14px 16px;font-size:17px;color:var(--ink);min-height:50px}
+.inp::placeholder{color:var(--muted)}
+.amount{display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:16px;padding:12px 14px 12px 18px}
+.amount-row{display:flex;align-items:center;gap:10px}
+.amount input{flex:1;min-width:0;border:0;background:none;font:700 2.4rem/1.2 var(--round);letter-spacing:-.03em;color:var(--ink);padding:0;outline:none;font-variant-numeric:tabular-nums}
+.cur{display:flex;background:var(--fill);border-radius:10px;padding:3px;gap:3px;flex:none}
+.cur button{border:0;background:none;border-radius:8px;min-height:34px;min-width:52px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.cur button[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink)}
+.conv{font-size:.88rem;color:var(--muted);font-weight:600;min-height:1.2em;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -16px;padding-inline:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:var(--card);border-radius:999px;min-height:42px;padding:8px 14px;font-weight:600;font-size:.95rem;color:var(--ink);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink)}
+.chip.add{border:1.5px dashed var(--sep);background:none;color:var(--muted)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quick .chip{justify-content:center}
+.who-row{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 16px;position:relative;width:100%;border:0;background:none;color:inherit;text-align:left}
+.group .who-row + .who-row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--sep);display:grid;place-items:center;flex:none;color:var(--primary-ink)}
+.tick.on{background:var(--primary);border-color:var(--primary)}
+.share{font-variant-numeric:tabular-nums;font-weight:600;min-width:90px;text-align:right}
+.share input{width:110px;border:0;background:var(--fill);border-radius:9px;padding:8px 10px;text-align:right;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.toggle{position:relative;width:51px;height:31px;flex:none}
+.toggle input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.toggle i{position:absolute;inset:0;background:var(--fill);border-radius:999px;transition:background .2s;pointer-events:none}
+.toggle i::after{content:"";position:absolute;width:27px;height:27px;top:2px;left:2px;background:#fff;border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .2s}
+.toggle input:checked + i{background:var(--pos)}
+.toggle input:checked + i::after{transform:translateX(20px)}
+.split-msg{font-size:.88rem;font-weight:600;padding:0 4px}
+.err{color:var(--neg);font-weight:600;font-size:.92rem;padding:0 4px}
+.btn{border:0;border-radius:14px;min-height:52px;padding:12px 18px;font-weight:700;font-size:1.02rem;background:var(--card);color:var(--ink);width:100%}
+.btn.primary{background:var(--primary);color:var(--primary-ink)}
+.btn.danger{color:var(--neg)}
+.btn.solid-danger{background:var(--neg);color:#fff}
+.btn:disabled{opacity:.5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fixed{background:var(--card);border-radius:12px;padding:14px 16px;min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+.banner{display:flex;flex-direction:column;gap:12px}
+.banner .row2 .btn{min-height:46px}
+.who-hint{font-size:.8rem;font-weight:600;color:var(--muted)}
+.wait{color:#C26A00;font-weight:600}
+.cat-line,.bal-lines{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem;color:var(--muted);margin-top:8px}
+.bal-lines{flex-direction:column;gap:4px;font-size:.95rem;color:var(--ink)}
+.cat-line b,.bal-lines b{color:var(--ink);font-weight:600}
+
+/* Sheets */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:50;opacity:0;transition:opacity .25s}
+.scrim.open{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;background:var(--bg);border-radius:16px 16px 0 0;height:calc(100% - 12px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.9,.25,1)}
+.sheet.open{transform:none}
+.sheet.short{height:auto;max-height:90%}
+.sheet-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 16px 10px;gap:8px}
+.sheet-head h2{font-size:1.05rem;text-align:center;white-space:nowrap}
+.sheet-head .l{justify-self:start} .sheet-head .r{justify-self:end}
+.text-btn{border:0;background:none;color:var(--ink);font-size:1.02rem;padding:8px 2px;min-height:44px}
+.text-btn.strong{font-weight:700}
+.sheet-body{flex:1;overflow:auto;padding:6px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:20px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.grabber{width:36px;height:5px;border-radius:3px;background:var(--sep);margin:6px auto 0}
+.detail-amt{font:700 2.4rem/1.1 var(--round);letter-spacing:-.03em;text-align:center;font-variant-numeric:tabular-nums}
+.detail-top{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding-top:6px}
+.detail-top .emo{width:60px;height:60px;border-radius:18px;font-size:2rem}
+
+/* Onboarding */
+.onb{min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;gap:24px;padding:24px 4px}
+.onb-head{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.code-inp{font:600 1.15rem/1.3 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+
+/* Toast */
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 10px);z-index:90;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{background:var(--primary);color:var(--primary-ink);border-radius:14px;padding:12px 16px;font-weight:600;font-size:.95rem;box-shadow:0 8px 24px rgba(0,0,0,.25);text-align:center;animation:drop .3s ease-out}
+.toast.bad{background:var(--neg);color:#fff}
+@keyframes drop{from{transform:translateY(-12px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top" hidden>
+  <div class="top-in">
+    <div class="brand"><img class="badge" src="logo.png" alt="Uzbek Boys logo"><b>Uzbek Boys</b></div>
+    <div class="sync" id="sync"><i></i><span>Synced</span></div>
+  </div>
+  <div class="flag" aria-hidden="true"></div>
+</header>
+<main id="main"></main>
+<button class="add-fab" id="fab" data-act="add" hidden>+ Add Expense</button>
+<nav class="tabs" id="tabs" hidden><div class="tabs-in">
+  <button class="tab" data-to="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</button>
+  <button class="tab" data-to="expenses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Expenses</button>
+  <button class="tab" data-to="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</button>
+</div></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+/* ============ Fixed setup ============ */
+const VERSION = "1.0";
+const APP = "Uzbek Boys";
+const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
+const USERS = [
+  { id: "regin", name: "Regin", color: "#1B5AA6" },
+  { id: "muhavya", name: "Muhavya", color: "#1C9AB0" },
+  { id: "fayaz", name: "Fayaz", color: "#C98A1B" },
+  { id: "mohsin", name: "Mohsin", color: "#16844A" }
+];
+const USER = Object.fromEntries(USERS.map(u => [u.id, u]));
+const BASE_CATS = [
+  { id: "food", label: "Food", emoji: "🍽️" }, { id: "taxi", label: "Taxi", emoji: "🚕" }, { id: "hotel", label: "Hotel", emoji: "🏨" },
+  { id: "flights", label: "Flights", emoji: "✈️" }, { id: "tickets", label: "Tickets", emoji: "🎟️" }, { id: "shopping", label: "Shopping", emoji: "🛍️" },
+  { id: "snacks", label: "Snacks & drinks", emoji: "🍉" }, { id: "sim", label: "SIM & internet", emoji: "📶" }, { id: "other", label: "Other", emoji: "📦" }
+];
+const DEFAULT_RATE = 3250;   // UZS for 1 AED (changeable in Settings, shared by everyone)
+const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const LS = { user: "ub.user", code: "ub.code", theme: "ub.theme", cat: "ub.lastCat", lock: "ub.lock", pushKey: "ub.pushKey", pushBanner: "ub.pushBanner", cur: "ub.cur" };
+
+/* ============ Small helpers ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const pad = n => String(n).padStart(2, "0");
+const isoOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const todayISO = () => isoOf(new Date());
+const parseISO = iso => { const [y, m, d] = String(iso).split("-").map(Number); return new Date(y, m - 1, d || 1); };
+const validISO = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || "") && isoOf(parseISO(iso)) === iso;
+const dayLabel = iso => { const d = parseISO(iso); return `${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+const nf0 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const nf2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// All amounts are kept in whole som (UZS has no coins in use). AED is shown alongside at the trip's rate.
+const uzs = s => "UZS " + nf0.format(Math.round(s || 0));
+const aedTxt = f => "AED " + ((f || 0) % 100 ? nf2 : nf0).format((f || 0) / 100);      // f in fils
+const aedOf = s => { const v = (s || 0) / (S.rate || DEFAULT_RATE); return "≈ AED " + (Math.abs(v) < 10 ? nf2 : nf0).format(v); };
+const num = v => { if (v === "" || v == null) return null; const n = typeof v === "number" ? v : parseFloat(String(v).replace(/[,\s]/g, "")); return isFinite(n) ? n : NaN; };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+const nameOf = id => (USER[id] && USER[id].name) || "Someone";
+const listNames = a => a.length > 1 ? `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}` : (a[0] || "");
+const CHEV = `<svg class="chev" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l6 6-6 6"/></svg>`;
+const CHECK = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>`;
+const avatar = id => `<span class="avatar" style="background:${(USER[id] || {}).color || "#888"}">${esc(nameOf(id).slice(0, 1))}</span>`;
+
+/* ============ Split, spend and balance logic ============ */
+// Equal split in som; leftover som go to the first people so the shares always add up exactly.
+function equalSplit(total, ids) {
+  const out = {}; if (!ids.length) return out;
+  const base = Math.floor(total / ids.length); let rem = total - base * ids.length;
+  ids.forEach(id => { out[id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; });
+  return out;
+}
+// Converts custom AED shares (fils) to som so they add up exactly to the som total.
+function convertSplit(splitF, totalS, rate) {
+  const out = {}; let sum = 0, big = null;
+  Object.entries(splitF).forEach(([id, f]) => { out[id] = Math.round(f / 100 * rate); sum += out[id]; if (!big || f > splitF[big]) big = id; });
+  if (big) out[big] += totalS - sum;
+  return out;
+}
+const isExpense = e => e.type !== "payment";
+// Net = total paid − total share, per person. Positive: should receive. Negative: owes.
+function balances(list) {
+  const net = Object.fromEntries(USERS.map(u => [u.id, 0]));
+  list.forEach(e => {
+    if (net[e.paidBy] !== undefined) net[e.paidBy] += e.amountS || 0;
+    Object.entries(e.split || {}).forEach(([id, s]) => { if (net[id] !== undefined) net[id] -= s; });
+  });
+  return net;
+}
+// Who owes who, person to person: everyone in an expense owes the payer their share; a payment
+// (paidBy = who paid, split = who received) counts the other way. Each pair is then netted, and
+// nothing is passed on through a third person, so paying one person clears just that line.
+function pairwise(list) {
+  const owed = {};   // "a>b": what a owes b
+  list.forEach(e => Object.entries(e.split || {}).forEach(([id, s]) => {
+    if (id !== e.paidBy && USER[id] && USER[e.paidBy] && s > 0) owed[id + ">" + e.paidBy] = (owed[id + ">" + e.paidBy] || 0) + s;
+  }));
+  const out = [];
+  USERS.forEach((a, i) => USERS.slice(i + 1).forEach(b => {
+    const v = (owed[a.id + ">" + b.id] || 0) - (owed[b.id + ">" + a.id] || 0);
+    if (v > 0) out.push({ from: a.id, to: b.id, amountS: v });
+    if (v < 0) out.push({ from: b.id, to: a.id, amountS: -v });
+  }));
+  return out.sort((x, y) => y.amountS - x.amountS);
+}
+// What one person spent on the trip: their own purchases plus their share of every split.
+function spendOf(list, me) {
+  const byCat = {}; let total = 0, own = 0;
+  list.forEach(e => {
+    const s = (e.split || {})[me] || 0;
+    if (!s || !isExpense(e)) return;
+    total += s;
+    if (Object.keys(e.split || {}).length === 1) own += s;
+    byCat[e.category || "other"] = (byCat[e.category || "other"] || 0) + s;
+  });
+  return { total, own, shared: total - own, byCat: Object.entries(byCat).sort((a, b) => b[1] - a[1]) };
+}
+// How much each person paid out of their own pocket for expenses (not counting settle-up payments).
+function paidOut(list) {
+  const out = Object.fromEntries(USERS.map(u => [u.id, 0]));
+  list.forEach(e => { if (isExpense(e) && out[e.paidBy] !== undefined) out[e.paidBy] += e.amountS || 0; });
+  return out;
+}
+window.UzbekLogic = { equalSplit, convertSplit, balances, pairwise, spendOf, paidOut };
+
+/* ============ State ============ */
+const S = {
+  phase: "loading", me: lsGet(LS.user), code: lsGet(LS.code), demo: false,
+  expenses: [], customCats: [], rate: DEFAULT_RATE, pending: false, online: navigator.onLine, loaded: false,
+  view: "home", expTab: "list", push: "none", pushServer: null
+};
+let Store = null;
+const cats = () => [...BASE_CATS, ...S.customCats];
+const catOf = id => cats().find(c => c.id === id) || { id, label: id || "Other", emoji: "📦" };
+
+/* ============ Cloud store (Firebase) ============ */
+// Same Firebase project as Villa 21, under its own name so its sign-in and saved copy are kept apart.
+const tripKey = code => "ub-" + code;
+async function startFirebase(cfg) {
+  const [appM, authM, fsM] = await Promise.all([import(FB + "firebase-app.js"), import(FB + "firebase-auth.js"), import(FB + "firebase-firestore.js")]);
+  const F = { ...appM, ...authM, ...fsM };
+  const { emulator, ...options } = cfg;   // emulator: only for the automated tests
+  const app = F.initializeApp(options, "uzbekboys");
+  let db; try { db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) }); } catch (e) { db = F.getFirestore(app); }
+  const auth = F.getAuth(app);
+  if (emulator) { F.connectAuthEmulator(auth, emulator.auth, { disableWarnings: true }); F.connectFirestoreEmulator(db, emulator.host, emulator.port); }
+  const ready = new Promise(res => { const off = F.onAuthStateChanged(auth, u => { if (u) { off(); res(u); } }); });
+  if (!auth.currentUser) F.signInAnonymously(auth).catch(() => {});
+  let unsubs = [];
+  const col = name => F.collection(db, "trips", tripKey(S.code), name);
+  const meta = name => F.doc(db, "trips", tripKey(S.code), "meta", name);
+  // Which person this phone belongs to, kept in Firebase so the rules can check every change.
+  const device = () => F.doc(db, "trips", tripKey(S.code), "devices", auth.currentUser.uid);
+  Store = {
+    ts: () => F.serverTimestamp(),
+    async whoAmI() {
+      await ready;
+      const snap = await F.getDoc(device());
+      return snap.exists() ? snap.data().person : null;
+    },
+    async register(person) {
+      await ready;
+      try { await F.setDoc(device(), { person, at: F.serverTimestamp() }); return person; }
+      catch (e) { const p = await this.whoAmI().catch(() => null); if (p) return p; throw e; }   // already set up as someone
+    },
+    async check(code) {
+      await ready;
+      const snap = await F.getDocFromServer(F.doc(db, "trips", tripKey(code), "meta", "trip"));
+      return snap.exists();
+    },
+    async create(code) {
+      await ready;
+      await F.setDoc(F.doc(db, "trips", tripKey(code), "meta", "trip"), { name: APP, users: USERS.map(({ id, name }) => ({ id, name })), createdAt: F.serverTimestamp() });
+    },
+    async listen() {
+      await ready;
+      unsubs.forEach(u => u()); unsubs = [];
+      unsubs.push(F.onSnapshot(col("expenses"), { includeMetadataChanges: true }, snap => {
+        S.expenses = snap.docs.map(d => ({ ...d.data(), id: d.id, _pending: d.metadata.hasPendingWrites }));
+        S.pending = snap.metadata.hasPendingWrites; S.loaded = true;
+        render();
+      }, err => {
+        // A listener that hits an error stops for good: show it, and start listening again shortly.
+        S.loaded = true; S.listenError = (err && (err.code || err.message)) || "error";
+        if (err && err.code === "permission-denied") toast("This phone can't open the trip's data. Check the code.", "bad", 6000);
+        render(); setTimeout(() => Store.listen().catch(() => {}), 5000);
+      }));
+      unsubs.push(F.onSnapshot(meta("categories"), snap => {
+        S.customCats = (snap.exists() && Array.isArray(snap.data().list)) ? snap.data().list : []; render();
+      }, () => {}));
+      unsubs.push(F.onSnapshot(meta("settings"), snap => {
+        const r = snap.exists() ? Number(snap.data().rate) : 0;
+        S.rate = r > 0 ? r : DEFAULT_RATE; render();
+      }, () => {}));
+    },
+    // iPhone apps can come back from the background with a dead connection that Firebase doesn't
+    // notice: new entries stop arriving and saves wait in a queue. Reconnecting fixes both.
+    async reconnect() {
+      try { await F.disableNetwork(db); await F.enableNetwork(db); } catch (e) {}
+      S.listenError = null; this.listen().catch(() => {});
+    },
+    // For Settings › Check sync: what Firebase itself says right now (not this phone's saved copy).
+    async diagnose() {
+      await ready;
+      const out = { uid: auth.currentUser.uid.slice(0, 6) };
+      await this.reconnect();
+      try { await withTimeout(F.getDocFromServer(meta("trip")), 10000); out.server = "ok"; } catch (e) { out.server = e.code || e.message; }
+      try { const s = await withTimeout(F.getDocFromServer(device()), 10000); out.device = s.exists() ? s.data().person : "missing"; } catch (e) { out.device = "error: " + (e.code || e.message); }
+      try { const s = await withTimeout(F.getDocsFromServer(col("expenses")), 15000); out.serverCount = s.size; } catch (e) { out.serverCount = "error: " + (e.code || e.message); }
+      try { await withTimeout(F.waitForPendingWrites(db), 10000); out.waiting = 0; } catch (e) { out.waiting = S.expenses.filter(x => x._pending).length || "stuck"; }
+      return out;
+    },
+    save(id, obj) { return withDevice(() => F.setDoc(F.doc(col("expenses"), id), obj)); },
+    remove(id) { return withDevice(() => F.deleteDoc(F.doc(col("expenses"), id))); },
+    saveCats(list) { return withDevice(() => F.setDoc(meta("categories"), { list })); },
+    saveRate(rate) { return withDevice(() => F.setDoc(meta("settings"), { rate, by: S.me, at: F.serverTimestamp() })); }
+  };
+}
+function startDemo() {
+  S.demo = true; S.code = "DEMO"; S.me = null;
+  const all = USERS.map(u => u.id), d = n => isoOf(new Date(Date.now() - n * 864e5));
+  const mk = (description, amt, category, paidBy, day, ids = all) => ({ id: newId(), description, amountS: amt, category, paidBy, date: d(day), participants: ids, split: equalSplit(amt, ids), splitMode: "equal", type: "expense", createdBy: paidBy, createdMs: 10 - day });
+  S.expenses = [mk("Airport taxi", 120000, "taxi", "regin", 2), mk("Plov at Besh Qozon", 340000, "food", "fayaz", 1), mk("Fridge magnet", 45000, "shopping", "fayaz", 1, ["fayaz"]), mk("Registan tickets", 260000, "tickets", "mohsin", 0), mk("Hotel, 2 nights", 2400000, "hotel", "muhavya", 2)];
+  S.loaded = true;
+  Store = {
+    ts: () => Date.now(),
+    save(id, obj) { const i = S.expenses.findIndex(x => x.id === id); const o = { ...obj, id }; if (i >= 0) S.expenses[i] = o; else S.expenses.push(o); render(); return Promise.resolve(); },
+    remove(id) { S.expenses = S.expenses.filter(x => x.id !== id); render(); return Promise.resolve(); },
+    saveCats(list) { S.customCats = list; render(); return Promise.resolve(); },
+    saveRate(rate) { S.rate = rate; render(); return Promise.resolve(); },
+    register: person => Promise.resolve(person)
+  };
+  S.phase = "who"; render();
+}
+
+/* ============ This phone's person ============ */
+// Each phone is one person for good: chosen once, saved in Firebase, and never switched.
+// Remembered on the phone as "CODE:person" so a different trip code asks again.
+const lockedPerson = () => { const [code, p] = String(lsGet(LS.lock) || "").split(":"); return code === S.code && USER[p] ? p : null; };
+function adopt(person) {
+  S.me = person; lsSet(LS.user, person);
+  if (!S.demo) lsSet(LS.lock, `${S.code}:${person}`);
+  S.phase = "app"; render(); refreshPushState();
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error("timeout"), { code: "unavailable" })), ms))]);
+// Makes sure Firebase knows this phone's person. Never switches person, except to follow Firebase.
+async function checkDevice() {
+  if (S.demo || !S.me || !Store || !Store.whoAmI) return;
+  const p = await Store.whoAmI().catch(() => undefined);
+  if (p && p !== S.me) adopt(p);
+  else if (p === null) { const q = await Store.register(S.me).catch(() => null); if (q && q !== S.me) adopt(q); }
+}
+// A save refused by the rules: if it's because this phone isn't registered yet, register it and
+// try once more. Any other refusal (someone else's entry) is passed on.
+async function withDevice(write) {
+  try { return await write(); }
+  catch (e) {
+    if (!e || e.code !== "permission-denied" || !S.me) throw e;
+    const p = await Store.register(S.me).catch(() => null);
+    if (p !== S.me) { if (p) adopt(p); throw e; }
+    return write();
+  }
+}
+async function settleIdentity() {
+  const locked = lockedPerson();
+  if (locked) {
+    adopt(locked);
+    checkDevice();   // in the background
+    return;
+  }
+  S.phase = "loading"; render();
+  const p = await withTimeout(Store.whoAmI(), 8000).catch(() => null);
+  if (p && USER[p]) { adopt(p); return; }
+  S.phase = "who"; render();
+}
+function pickUser(id) {
+  const u = USER[id]; if (!u) return;
+  confirmSheet(`Are you ${u.name}?`, `This phone will always be <b>${esc(u.name)}</b>. Only ${esc(u.name)} can change or delete ${esc(u.name)}'s expenses. This can't be switched later.`, `Yes, I'm ${u.name}`, false, async () => {
+    if (S.demo) { adopt(id); return; }
+    if (!navigator.onLine) { toast("You need internet for this step.", "bad", 4000); return; }
+    try {
+      const p = await withTimeout(Store.register(id), 20000);
+      adopt(p);
+      toast(p === id ? `Welcome, ${u.name} 🇺🇿` : `This phone is already set up as ${nameOf(p)}.`, p === id ? "" : "bad", 5000);
+    } catch (e) {
+      if (e && e.code === "permission-denied") { toast("Firebase refused this. The new rules (with “trips”) may not be published yet. See SETUP.md, step 1.", "bad", 8000); return; }
+      toast("Couldn't save. Check your internet and try again.", "bad", 6000);
+    }
+  });
+}
+
+/* ============ Notifications ============ */
+// Sent by the Supabase Edge Function "trip-notify" (see SETUP.md). The phone tells it about new
+// expenses and payments; it notifies the phones of the other people in them.
+let PUSH = null;   // { url, key } from config.js
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const PUSH_ERRORS = {
+  not_set_up: "Notifications aren't set up yet. See “Notifications” in SETUP.md (the Supabase function “trip-notify”).",
+  jwt_on: "In Supabase, turn off “Enforce JWT verification” for the trip-notify function, then try again.",
+  offline: "You're offline. Connect to the internet and try again.",
+  unreachable: "Can't reach the notification service. In Supabase › Edge Functions, check there's a function named exactly “trip-notify” and that “Enforce JWT verification” is off."
+};
+async function pushCall(body) {
+  if (!navigator.onLine) throw Object.assign(new Error("offline"), { code: "offline" });
+  let res;
+  try { res = await fetch(PUSH.url, { method: "POST", headers: { "Content-Type": "application/json", apikey: PUSH.key }, body: JSON.stringify(body) }); }
+  catch (e) { throw Object.assign(new Error("network"), { code: navigator.onLine ? "unreachable" : "offline" }); }   // a blocked request (e.g. JWT check on) looks the same
+  const data = await res.json().catch(() => ({}));
+  if (res.ok) return data;
+  const code = res.status === 404 || data.error === "not_set_up" ? "not_set_up" : res.status === 401 || res.status === 403 ? "jwt_on" : "failed";
+  throw Object.assign(new Error(data.error || data.message || data.msg || `HTTP ${res.status}`), { code });
+}
+// The known problems in plain words; anything else keeps its technical detail for a screenshot.
+const pushErr = (e, fallback) => PUSH_ERRORS[e && e.code] || `${fallback}${e && e.message ? ` (${String(e.message).slice(0, 140)})` : ""}`;
+function b64uToBytes(s) { const t = s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4); return Uint8Array.from(atob(t), c => c.charCodeAt(0)); }
+async function swRegistration() { try { return (await navigator.serviceWorker.getRegistration()) || null; } catch (e) { return null; } }
+async function pushKey() {
+  let k = lsGet(LS.pushKey);
+  if (!k) { k = (await pushCall({ action: "key" })).publicKey; lsSet(LS.pushKey, k); }
+  return k;
+}
+const unpad = s => String(s || "").replace(/=+$/, "");
+function subInfo(sub) { const j = sub.toJSON(); return { endpoint: j.endpoint, p256dh: unpad(j.keys.p256dh), auth: unpad(j.keys.auth), userAgent: navigator.userAgent.slice(0, 300) }; }
+
+// S.push: none | ios-browser | unsupported | denied | off | on
+let pushSynced = false;
+async function refreshPushState() {
+  let state;
+  if (S.demo || !PUSH || !S.me || !S.code) state = "none";
+  else if (!pushSupported()) state = isIOS() && !isStandalone() ? "ios-browser" : "unsupported";
+  else if (Notification.permission === "denied") state = "denied";
+  else {
+    const reg = (await swRegistration()) || await withTimeout(navigator.serviceWorker.ready, 4000).catch(() => null);
+    if (!reg) state = isIOS() && !isStandalone() ? "ios-browser" : "unsupported";
+    else {
+      const sub = await reg.pushManager.getSubscription().catch(() => null);
+      state = sub && Notification.permission === "granted" ? "on" : "off";
+    }
+  }
+  if (S.push !== state) { S.push = state; render(); }
+  // Once per start: check with the server (and sign this phone up again if it lost it).
+  if (state !== "none" && !pushSynced) { pushSynced = true; loadPushStatus(); }
+  return state;
+}
+// What the notification server really has: who has phones signed up, and whether this phone is one.
+// A phone can believe it's on (iPhone permission given, subscribed) while the server never got it;
+// in that case it is signed up again here.
+async function loadPushStatus() {
+  if (S.demo || !PUSH || !S.me || !S.code) return;
+  S.pushServer = { ...(S.pushServer || {}), checking: true }; render();
+  let sub = null;
+  try { const reg = await swRegistration(); sub = reg && await reg.pushManager.getSubscription(); } catch (e) {}
+  const endpoint = sub ? sub.endpoint : "";
+  try {
+    let r = await pushCall({ action: "status", code: S.code, person: S.me, endpoint });
+    if (sub && !r.thisPhone && Notification.permission === "granted") {
+      await pushCall({ action: "subscribe", code: S.code, person: S.me, subscription: subInfo(sub) });
+      r = await pushCall({ action: "status", code: S.code, person: S.me, endpoint });
+    }
+    S.pushServer = { people: r.people || {}, thisPhone: !!r.thisPhone };
+  } catch (e) {
+    S.pushServer = { error: pushErr(e, "Couldn't check with the notification service.") };
+  }
+  render();
+}
+async function enablePush() {
+  // Ask straight from the tap: iPhones only show the question in response to a tap.
+  let permission;
+  try { permission = await Notification.requestPermission(); } catch (e) { permission = Notification.permission; }
+  if (permission !== "granted") {
+    toast(permission === "denied" ? "Notifications are blocked. Allow them for Uzbek Boys in your phone's Settings › Notifications." : "Notifications weren't turned on.", "bad", 5000);
+    await refreshPushState(); return;
+  }
+  try {
+    const reg = await withTimeout(navigator.serviceWorker.ready, 10000);
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(await pushKey()) });
+    await pushCall({ action: "subscribe", code: S.code, person: S.me, subscription: subInfo(sub) });
+    pushSynced = true;
+    toast("Notifications are on for this phone.");
+  } catch (e) {
+    toast(pushErr(e, "Couldn't turn on notifications."), "bad", 10000);
+  }
+  await refreshPushState(); await loadPushStatus();
+}
+async function disablePush() {
+  try {
+    const reg = await swRegistration(), sub = reg && await reg.pushManager.getSubscription();
+    if (sub) { await pushCall({ action: "unsubscribe", code: S.code, person: S.me, endpoint: sub.endpoint }).catch(() => {}); await sub.unsubscribe().catch(() => {}); }
+    toast("Notifications are off for this phone.");
+  } catch (e) { toast("Couldn't turn off notifications.", "bad"); }
+  pushSynced = true; await refreshPushState(); await loadPushStatus();
+}
+async function testPush() {
+  try {
+    const r = await pushCall({ action: "test", code: S.code, person: S.me }) || {};
+    const failed = Array.isArray(r.failures) && r.failures.length ? ` Not delivered: ${r.failures.join("; ")}` : "";
+    if (r.sent) toast(`Test sent to ${r.sent === 1 ? "your phone" : r.sent + " of your phones"}. It should arrive in a few seconds.${failed}`, "", failed ? 12000 : 5000);
+    else if (failed) toast(`The test didn't go through.${failed}`, "bad", 15000);
+    else { toast("This phone wasn't signed up. Signing it up again now; then try the test once more.", "bad", 8000); loadPushStatus(); }
+  } catch (e) { toast(pushErr(e, "Couldn't send a test notification."), "bad", 10000); }
+}
+// After a new expense or payment is saved: tell the others in it, then say briefly how that went
+// (who got it, or why not) so a problem is visible instead of silent.
+function notifyOthers(details) {
+  if (S.demo || !PUSH || !S.me || !S.code) return;
+  pushCall({ action: "notify", code: S.code, person: S.me, ...details }).then(r => {
+    r = r || {};
+    const failed = Array.isArray(r.failures) && r.failures.length ? r.failures.join("; ") : "";
+    if (failed) toast(`🔔 Not delivered to everyone: ${failed}`, "bad", 12000);
+    else if (Array.isArray(r.reached) && Array.isArray(r.missing)) {
+      const parts = [];
+      if (r.reached.length) parts.push(`Notified ${listNames(r.reached)}`);
+      if (r.missing.length) parts.push(`${listNames(r.missing)} ${r.missing.length > 1 ? "haven't" : "hasn't"} turned on notifications yet`);
+      if (parts.length) toast("🔔 " + parts.join(" · "), "", 6000);
+    }
+  }).catch(e => toast(pushErr(e, "🔔 Couldn't send the notification."), "bad", 10000));
+}
+const pushBannerHidden = () => lsGet(LS.pushBanner) === "1";
+
+/* ============ UI basics ============ */
+function toast(msg, tone, ms = 2600) { const el = document.createElement("div"); el.className = "toast" + (tone === "bad" ? " bad" : ""); el.textContent = msg; $("#toast").appendChild(el); setTimeout(() => el.remove(), ms); }
+const SHEETS = [];
+function openSheet({ title, left = "Cancel", right = "", short = false }) {
+  const scrim = document.createElement("div"); scrim.className = "scrim";
+  const sh = document.createElement("div"); sh.className = "sheet" + (short ? " short" : ""); sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", title);
+  sh.innerHTML = `<div class="grabber"></div><div class="sheet-head"><button class="text-btn l" data-sx="left">${esc(left)}</button><h2>${esc(title)}</h2><span class="r">${right ? `<button class="text-btn strong" data-sx="right">${esc(right)}</button>` : ""}</span></div><div class="sheet-body"></div>`;
+  document.body.append(scrim, sh); document.body.classList.add("locked");
+  void sh.offsetHeight; // apply the closed position first so the slide-up animates
+  scrim.classList.add("open"); sh.classList.add("open");
+  const api = {
+    el: sh, body: $(".sheet-body", sh), onRight: null, refresh: null,
+    close() { scrim.classList.remove("open"); sh.classList.remove("open"); const i = SHEETS.indexOf(api); if (i >= 0) SHEETS.splice(i, 1); if (!SHEETS.length) document.body.classList.remove("locked"); setTimeout(() => { scrim.remove(); sh.remove(); }, 320); }
+  };
+  scrim.onclick = () => api.close();
+  $("[data-sx=left]", sh).onclick = () => api.close();
+  const r = $("[data-sx=right]", sh); if (r) r.onclick = () => api.onRight && api.onRight();
+  SHEETS.push(api); return api;
+}
+function confirmSheet(title, text, okLabel, danger, onOk) {
+  const sh = openSheet({ title, short: true });
+  sh.body.innerHTML = `${text ? `<p class="muted" style="text-align:center">${text}</p>` : ""}<div class="row2"><button class="btn" data-x="cancel">Cancel</button><button class="btn ${danger ? "solid-danger" : "primary"}" data-x="ok">${esc(okLabel)}</button></div>`;
+  $("[data-x=cancel]", sh.body).onclick = () => sh.close();
+  $("[data-x=ok]", sh.body).onclick = () => { sh.close(); onOk(); };
+}
+
+/* ============ Screens ============ */
+const brandHead = (title, text) => `<div class="onb-head"><img class="badge lg" src="logo.png" alt="Uzbek Boys logo"><div class="flag" aria-hidden="true"></div>${title ? `<h1>${title}</h1>` : ""}${text ? `<p class="muted">${text}</p>` : ""}</div>`;
+function viewOnbJoin(msg = "") {
+  return `<div class="onb">
+    ${brandHead("Uzbek Boys", "Paste the trip code you got on WhatsApp.")}
+    <form class="field" id="joinForm" novalidate>
+      <input class="inp code-inp" id="codeInp" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" aria-label="Trip code">
+      ${navigator.clipboard && navigator.clipboard.readText ? `<button class="btn" type="button" data-act="paste">Paste code</button>` : ""}
+      <p class="err" id="joinErr">${esc(msg)}</p>
+      <button class="btn primary" type="submit">Join the trip</button>
+    </form>
+    <p class="muted small" style="text-align:center">First one to set it up? <button class="link small" data-act="create">Create the trip</button></p>
+  </div>`;
+}
+function viewOnbWho() {
+  const last = S.demo ? null : lsGet(LS.user);
+  return `<div class="onb">
+    ${brandHead("Who are you?", "Each phone belongs to one person and can't be switched later. Only you can add, change or delete your own expenses.")}
+    <div class="group">${USERS.map(u => `<button class="cell" data-act="pick-user" data-id="${u.id}">${avatar(u.id)}<span class="cell-main"><span class="cell-title">${esc(u.name)}</span>${u.id === last ? `<span class="who-hint">Last used on this phone</span>` : ""}</span>${CHEV}</button>`).join("")}</div>
+  </div>`;
+}
+function viewSetup() {
+  return `<div class="onb">
+    ${brandHead("Almost ready", "Uzbek Boys isn't connected to its database yet. Check config.js.")}
+    <button class="btn" data-act="demo">Look around with sample data</button>
+  </div>`;
+}
+
+function splitText(e) {
+  const ids = e.participants || Object.keys(e.split || {});
+  if (ids.length === 1) return ids[0] === e.paidBy ? `Just for ${nameOf(ids[0])}` : `For ${nameOf(ids[0])}`;
+  if (ids.length === USERS.length) return "Split between all 4";
+  return `Split: ${listNames(ids.map(nameOf))}`;
+}
+function expenseCell(e) {
+  if (!isExpense(e)) {
+    const to = Object.keys(e.split || {})[0];
+    return `<button class="cell emoji-cell" data-act="detail" data-id="${esc(e.id)}"><span class="emo">💸</span><span class="cell-main"><span class="cell-title">${esc(nameOf(e.paidBy))} paid ${esc(nameOf(to))}</span><span class="cell-sub">${e._pending ? `<span class="wait">⏳ Not synced yet</span> · ` : ""}Payment · ${dayLabel(e.date)}</span></span><span class="cell-end"><b class="money">${uzs(e.amountS)}</b><span class="aed">${aedOf(e.amountS)}</span></span></button>`;
+  }
+  const c = catOf(e.category);
+  return `<button class="cell emoji-cell" data-act="detail" data-id="${esc(e.id)}"><span class="emo">${esc(c.emoji)}</span><span class="cell-main"><span class="cell-title">${esc(e.description || c.label)}</span><span class="cell-sub">${e._pending ? `<span class="wait">⏳ Not synced yet</span> · ` : ""}Paid by ${esc(nameOf(e.paidBy))} · ${esc(splitText(e))}</span></span><span class="cell-end"><b class="money">${uzs(e.amountS)}</b><span class="aed">${aedOf(e.amountS)}</span></span></button>`;
+}
+const byNewest = (a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdMs || 0) - (a.createdMs || 0);
+
+function viewHome() {
+  const spent = spendOf(S.expenses, S.me);
+  const net = balances(S.expenses), mine = net[S.me] || 0, plan = pairwise(S.expenses);
+  const myLines = plan.filter(p => p.from === S.me || p.to === S.me)
+    .map(p => p.to === S.me ? `<span>${esc(nameOf(p.from))} owes you <b class="money">${uzs(p.amountS)}</b></span>` : `<span>You owe ${esc(nameOf(p.to))} <b class="money">${uzs(p.amountS)}</b></span>`).join("");
+  const recent = S.expenses.slice().sort(byNewest).slice(0, 5);
+  const banner = pushBannerHidden() ? "" : S.push === "off"
+    ? `<section class="card banner"><b>🔔 Get notified when the boys add an expense with you</b><div class="row2"><button class="btn" data-act="push-later">Not now</button><button class="btn primary" data-act="push-on">Turn on</button></div></section>`
+    : S.push === "ios-browser" ? `<section class="card banner"><b>🔔 Want notifications?</b><span class="muted small">On iPhone they only work in the Home Screen app: tap Share › Add to Home Screen, then open Uzbek Boys from there.</span><div class="row2"><span></span><button class="btn" data-act="push-later">OK</button></div></section>` : "";
+  const balHtml = (mine < 0
+    ? `<span class="muted small">Your balance</span><span class="amt neg">You owe ${uzs(-mine)}</span><span class="aed">${aedOf(-mine)}</span>`
+    : mine > 0 ? `<span class="muted small">Your balance</span><span class="amt pos">You should receive ${uzs(mine)}</span><span class="aed">${aedOf(mine)}</span>`
+    : `<span class="muted small">Your balance</span><span class="amt">${myLines ? "Even overall" : "You're all square ✓"}</span>`)
+    + (myLines ? `<div class="bal-lines">${myLines}</div>` : "");
+  const catLine = spent.byCat.map(([id, s]) => { const c = catOf(id); return `<span>${esc(c.emoji)} ${esc(c.label)} <b class="money">${uzs(s)}</b></span>`; }).join("");
+  return `${banner}
+    <button class="hero pattern" data-act="go-summary">
+      <span class="lbl-top">Your trip spend · ${esc(nameOf(S.me))}</span>
+      <span class="total" id="my-total">${uzs(spent.total)}</span>
+      <span class="aed-line">${aedOf(spent.total)}</span>
+      <span class="parts"><span class="part"><span>🧍 Just for you</span><b id="my-own">${uzs(spent.own)}</b></span><span class="part"><span>👥 Your share of splits</span><b id="my-shared">${uzs(spent.shared)}</b></span></span>
+      ${catLine ? `<span class="cat-line">${catLine}</span>` : `<span class="cat-line">What you buy for yourself and your share of each split add up here.</span>`}
+    </button>
+    <section class="card bal" id="my-balance">${balHtml}</section>
+    <section>
+      <div class="sec-head"><h2>Who owes who?</h2></div>
+      <div class="group">${plan.length ? plan.map(p => `<div class="owe"><div class="owe-row"><span class="owe-names">${esc(nameOf(p.from))}<span>→</span>${esc(nameOf(p.to))}</span><span class="owe-amt">${uzs(p.amountS)}<small>${aedOf(p.amountS)}</small></span>${p.from === S.me || p.to === S.me ? `<button class="paid-btn" data-act="mark-paid" data-from="${p.from}" data-to="${p.to}" data-s="${p.amountS}">Paid</button>` : ""}</div></div>`).join("") : `<div class="square">✓ Everyone is square. Nobody owes anything.</div>`}</div>
+    </section>
+    <section>
+      <div class="sec-head"><h2>Recent expenses</h2>${S.expenses.length > 5 ? `<button class="link" data-act="go-list">See all</button>` : ""}</div>
+      ${recent.length ? `<div class="group">${recent.map(expenseCell).join("")}</div>` : `<div class="card empty"><span class="big-emo">🧾</span><b>No expenses yet</b><span>Tap Add Expense to log the first one.</span></div>`}
+    </section>`;
+}
+
+function viewExpenses() {
+  const list = S.expenses.slice().sort(byNewest);
+  const exp = list.filter(isExpense), total = exp.reduce((s, e) => s + (e.amountS || 0), 0);
+  let body = "";
+  if (S.expTab === "list") {
+    if (!list.length) body = `<div class="card empty"><span class="big-emo">🧳</span><b>Nothing yet</b><span>Every expense of the trip appears here.</span></div>`;
+    else { let last = ""; list.forEach(e => { if (e.date !== last) { body += `${last ? "</div>" : ""}<div class="day">${dayLabel(e.date)}</div><div class="group">`; last = e.date; } body += expenseCell(e); }); body += "</div>"; }
+  } else body = summaryHtml(exp);
+  return `
+    <div class="trip-head"><span class="muted small">Whole trip · all expenses</span><b>${uzs(total)}</b><span class="muted small">${aedOf(total)}</span></div>
+    <div class="seg" role="group" aria-label="View"><button data-act="exp-tab" data-v="list" aria-pressed="${S.expTab === "list"}">Expenses</button><button data-act="exp-tab" data-v="summary" aria-pressed="${S.expTab === "summary"}">Summary</button></div>
+    <div>${body}</div>`;
+}
+function summaryHtml(exp) {
+  const byCat = {};
+  exp.forEach(e => { const key = e.category || "other"; byCat[key] = (byCat[key] || 0) + (e.amountS || 0); });
+  const catRows = Object.entries(byCat).sort((a, b) => b[1] - a[1]).map(([k, v]) => { const c = catOf(k); return { label: `${c.emoji} ${c.label}`, v }; });
+  const paid = paidOut(S.expenses), net = balances(S.expenses);
+  const max = Math.max(1, ...catRows.map(r => r.v));
+  return `<div style="display:flex;flex-direction:column;gap:22px;padding-top:16px">
+    <section><div class="cap">Each person</div><div class="group" id="people-summary">${USERS.map(u => { const sp = spendOf(S.expenses, u.id), v = net[u.id] || 0; return `<div class="person" data-person="${u.id}">${avatar(u.id)}<span class="cell-main"><span class="cell-title">${esc(u.name)}${u.id === S.me ? ` <span class="muted small">(you)</span>` : ""}</span><span class="cell-sub" style="white-space:normal">Spent <b class="money" style="color:var(--ink)">${uzs(sp.total)}</b> · Paid ${uzs(paid[u.id])}</span></span><span class="cell-end"><b class="money ${v > 0 ? "pos" : v < 0 ? "neg" : ""}">${v > 0 ? "+" : v < 0 ? "−" : ""}${uzs(Math.abs(v))}</b><span class="aed">${v > 0 ? "gets back" : v < 0 ? "owes" : "square"}</span></span></div>`; }).join("")}</div>
+      <p class="muted small" style="padding:8px 4px 0">Spent: what each person bought for themselves plus their share of every split. Paid: what they paid out of pocket.</p></section>
+    <section><div class="cap">By category</div><div class="group">${catRows.length ? catRows.map(r => `<div class="kv"><span>${esc(r.label)}</span><b>${uzs(r.v)}</b></div><div class="bar"><i style="width:${(r.v / max * 100).toFixed(1)}%"></i></div>`).join("") : `<div class="kv muted">No expenses yet</div>`}</div></section>
+  </div>`;
+}
+
+function viewSettings() {
+  const theme = lsGet(LS.theme) || "system";
+  return `
+    <h1 style="padding:6px 4px 0">Settings</h1>
+    <section><div class="cap">This phone</div><div class="group"><div class="kv"><span style="display:flex;align-items:center;gap:10px">${avatar(S.me)}${esc(nameOf(S.me))}</span><span class="pos">${CHECK}</span></div></div>
+      <p class="muted small" style="padding:8px 4px 0">Each phone belongs to one person. You can add, change and delete only your own expenses; everyone sees everything.</p></section>
+    ${pushSettings()}
+    <section><div class="cap">Exchange rate</div><div class="group"><button class="cell" data-act="rate"><span class="cell-main"><span class="cell-title">1 AED = ${nf0.format(S.rate)} UZS</span><span class="cell-sub">Used for the AED amounts, for everyone</span></span>${CHEV}</button></div></section>
+    <section><div class="cap">Appearance</div><div class="seg"><button data-act="theme" data-v="light" aria-pressed="${theme === "light"}">Light</button><button data-act="theme" data-v="dark" aria-pressed="${theme === "dark"}">Dark</button><button data-act="theme" data-v="system" aria-pressed="${theme === "system"}">System</button></div></section>
+    <section><div class="cap">The boys</div><div class="group">${USERS.map(u => `<div class="kv"><span style="display:flex;align-items:center;gap:10px">${avatar(u.id)}${esc(u.name)}</span>${u.id === S.me ? `<span class="muted small">This phone</span>` : ""}</div>`).join("")}</div></section>
+    ${S.demo ? "" : `<section><div class="cap">Invite</div><div class="group"><button class="cell" data-act="share-code"><span class="cell-main"><span class="cell-title">Send the trip code</span><span class="cell-sub">For the others to join on their iPhones</span></span>${CHEV}</button></div></section>`}
+    ${S.demo ? "" : `<section><div class="cap">Help</div><div class="group"><button class="cell" data-act="check-sync"><span class="cell-main"><span class="cell-title">Check sync</span><span class="cell-sub">Reconnects, and shows what Firebase has for this phone</span></span>${CHEV}</button></div></section>`}
+    <section><div class="cap">About</div><div class="group"><div class="kv"><span><img class="badge sm" src="logo.png" alt="">Uzbek Boys</span><span class="muted">Version ${VERSION}</span></div></div></section>`;
+}
+
+// Settings › Notifications: an on/off switch for this phone, confirmed with the server, and the
+// list of who gets notifications as the server sees it.
+function pushSettings() {
+  if (!S.push || S.push === "none") return "";
+  const srv = S.pushServer || {};
+  const cell = (title, sub, act) => act
+    ? `<button class="cell" data-act="${act}"><span class="cell-main"><span class="cell-title">${title}</span>${sub ? `<span class="cell-sub">${sub}</span>` : ""}</span>${CHEV}</button>`
+    : `<div class="cell"><span class="cell-main"><span class="cell-title">${title}</span>${sub ? `<span class="cell-sub" style="white-space:normal">${sub}</span>` : ""}</span></div>`;
+  const blocked = {
+    "ios-browser": cell("Add Uzbek Boys to your Home Screen", "On iPhone, notifications only work in the Home Screen app: Share › Add to Home Screen, then open it from there."),
+    unsupported: cell("Not available here", "This browser can't show notifications."),
+    denied: cell("Notifications are blocked", "Allow them for Uzbek Boys in your phone's Settings › Notifications, then come back.")
+  }[S.push];
+  let body = blocked;
+  if (!blocked) {
+    const on = S.push === "on";
+    const sub = !on ? `Off. Turn on to hear when someone adds an expense or a payment with you.`
+      : srv.error ? `<span class="neg">${esc(srv.error)}</span>`
+      : srv.thisPhone ? `<span class="pos">✓ Signed up.</span> You'll hear when someone adds an expense or a payment with you.`
+      : srv.checking ? "Checking with the notification service…"
+      : `<span class="neg">Not signed up with the notification service.</span> Turn it off and on again.`;
+    body = `<label class="cell" style="cursor:pointer"><span class="cell-main"><span class="cell-title">Notifications on this phone</span><span class="cell-sub" style="white-space:normal">${sub}</span></span><span class="toggle"><input type="checkbox" id="push-toggle" ${on ? "checked" : ""} aria-label="Notifications on this phone"><i></i></span></label>${on ? cell("Send a test", "", "push-test") : ""}`;
+  }
+  const people = srv.people
+    ? `<section id="push-people"><div class="cap">Who gets notifications</div><div class="group">${USERS.map(u => { const n = srv.people[u.id] || 0; return `<div class="kv"><span>${esc(u.name)}${u.id === S.me ? ` <span class="muted small">(you)</span>` : ""}</span>${n ? `<b class="pos">✓ On${n > 1 ? ` · ${n} phones` : ""}</b>` : `<span class="muted">Off</span>`}</div>`; }).join("")}</div>
+      <p class="muted small" style="padding:8px 4px 0">Each person turns notifications on on their own phone (in the Home Screen app).</p></section>`
+    : "";
+  return `<section><div class="cap">Notifications</div><div class="group">${body}</div></section>${people}`;
+}
+
+const VIEWS = { home: viewHome, expenses: viewExpenses, settings: viewSettings };
+function render() {
+  const main = $("#main"), app = S.phase === "app";
+  $("#top").hidden = !app; $("#tabs").hidden = !app; $("#fab").hidden = !app || S.view === "settings";
+  if (S.phase === "loading") { main.innerHTML = S.code ? `<div class="onb">${brandHead("", "Opening Uzbek Boys…")}</div>` : ""; return; }
+  if (S.phase === "setup") { main.innerHTML = viewSetup(); return; }
+  if (S.phase === "join") { if (!$("#joinForm")) main.innerHTML = viewOnbJoin(); return; }
+  if (S.phase === "who") { main.innerHTML = viewOnbWho(); return; }
+  const sync = $("#sync");
+  const state = S.demo ? ["", "Sample data"] : !S.online ? ["wait", S.pending ? "Offline — waiting to sync" : "Offline"] : S.pending ? ["wait", "Syncing…"] : ["", "✓ Synced"];
+  sync.className = "sync " + state[0]; sync.lastChild.textContent = state[1];
+  document.querySelectorAll(".tab").forEach(t => { if (t.dataset.to === S.view) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
+  main.innerHTML = S.loaded || S.demo ? VIEWS[S.view]() : `<div class="card empty"><span>Loading the trip…</span></div>`;
+  SHEETS.slice().forEach(s => s.refresh && s.refresh());
+}
+function go(view) { S.view = view; render(); window.scrollTo(0, 0); if (view === "settings") loadPushStatus(); }
+window.addEventListener("online", () => { S.online = true; render(); });
+window.addEventListener("offline", () => { S.online = false; render(); });
+
+/* ============ Add / edit expense ============ */
+// Amounts can be typed in UZS (whole som) or AED (converted to som at the trip's rate when saved).
+const groupDigits = v => { const d = String(v).replace(/\D/g, "").replace(/^0+(?=\d)/, ""); return d ? nf0.format(+d) : ""; };
+function openForm(existing) {
+  const lastCat = lsGet(LS.cat);
+  let F;
+  if (existing) {
+    const o = existing.orig && existing.orig.cur === "AED" ? existing.orig : null;
+    const ids = (existing.participants || Object.keys(existing.split || {})).slice();
+    F = { ...existing, cur: o ? "AED" : "UZS", amount: o ? String(o.amountF / 100) : groupDigits(existing.amountS), participants: ids, custom: existing.splitMode === "custom",
+      inputs: Object.fromEntries(ids.map(id => [id, o ? (o.splitF && o.splitF[id] != null ? String(o.splitF[id] / 100) : "") : groupDigits((existing.split || {})[id] || 0)])) };
+  } else {
+    F = { id: newId(), cur: lsGet(LS.cur) === "AED" ? "AED" : "UZS", amount: "", description: "", category: cats().some(c => c.id === lastCat) ? lastCat : "food", date: todayISO(), paidBy: S.me, participants: USERS.map(u => u.id), custom: false, inputs: {} };
+  }
+  const rate = () => (existing && existing.orig && existing.orig.cur === "AED" && F.cur === "AED" ? existing.orig.rate : 0) || S.rate;
+  const sh = openSheet({ title: existing ? "Edit Expense" : "Add Expense", right: "Save" });
+  let addingCat = false;
+  const toMinor = v => { const n = num(v); if (n == null || isNaN(n) || n < 0) return n == null ? null : NaN; return F.cur === "AED" ? Math.round(n * 100) : Math.round(n); };
+  const minorTxt = m => F.cur === "AED" ? aedTxt(m) : uzs(m);
+  function draw() {
+    sh.body.innerHTML = `
+      <div class="amount"><div class="amount-row"><input id="f-amount" type="text" inputmode="${F.cur === "AED" ? "decimal" : "numeric"}" placeholder="0" value="${esc(F.amount)}" aria-label="Amount in ${F.cur}" autocomplete="off">
+        <span class="cur" role="group" aria-label="Currency"><button data-x="cur" data-v="UZS" aria-pressed="${F.cur === "UZS"}">UZS</button><button data-x="cur" data-v="AED" aria-pressed="${F.cur === "AED"}">AED</button></span></div>
+        <span class="conv" id="f-conv"></span></div>
+      <input class="inp" id="f-desc" placeholder="What was it for? e.g. Taxi to Registan" value="${esc(F.description)}" maxlength="60" autocomplete="off" aria-label="Description">
+      <div class="field"><span class="lbl">Category</span>
+        <div class="chips">${cats().map(c => `<button class="chip" data-cat="${esc(c.id)}" aria-pressed="${F.category === c.id}">${esc(c.emoji)} ${esc(c.label)}</button>`).join("")}<button class="chip add" data-x="new-cat">＋ Custom</button></div>
+        ${addingCat ? `<div style="grid-template-columns:72px 1fr auto;display:grid;gap:8px"><input class="inp" id="nc-emoji" placeholder="🙂" maxlength="4" aria-label="Emoji" style="text-align:center"><input class="inp" id="nc-name" placeholder="Category name, e.g. Gifts" maxlength="24" aria-label="New category name"><button class="btn primary" data-x="save-cat" style="width:auto">Add</button></div>` : ""}
+      </div>
+      <div class="field"><span class="lbl">Paid by</span><div class="fixed" id="f-paid"><span>${F.paidBy === S.me ? `You (${esc(nameOf(S.me))})` : esc(nameOf(F.paidBy))}</span></div></div>
+      <div class="field"><span class="lbl">Who is it for? <em id="f-mode">${F.custom ? "custom amounts" : "split equally"}</em></span>
+        <div class="quick"><button class="chip" data-x="everyone" aria-pressed="${F.participants.length === USERS.length}">👥 Everyone</button><button class="chip" data-x="just-me" aria-pressed="${F.participants.length === 1 && F.participants[0] === S.me}">🧍 Just me</button></div>
+        <div class="group" id="f-split"></div>
+        <div class="group"><label class="who-row" style="cursor:pointer"><span class="cell-main"><span class="cell-title">Custom split</span><span class="cell-sub">Set each person's amount yourself</span></span><span class="toggle"><input type="checkbox" id="f-custom" ${F.custom ? "checked" : ""}><i></i></span></label></div>
+        <div class="split-msg" id="f-split-msg"></div>
+      </div>
+      <div class="field"><span class="lbl">Date</span><input class="inp" id="f-date" type="date" value="${esc(F.date)}" aria-label="Date"></div>
+      <p class="err" id="f-err"></p>
+      <button class="btn primary" data-x="save">${existing ? "Save changes" : "Save expense"}</button>`;
+    drawSplit();
+  }
+  // Works in the typed currency ("minor" = fils for AED, som for UZS), then gives the som amounts to save.
+  function compute() {
+    const totalM = toMinor(F.amount) || 0, ids = USERS.map(u => u.id).filter(id => F.participants.includes(id));
+    const totalS = F.cur === "AED" ? Math.round(totalM / 100 * rate()) : totalM;
+    if (!F.custom) return { totalM, totalS, splitM: F.cur === "AED" ? equalSplit(totalM, ids) : null, split: equalSplit(totalS, ids), ok: totalS > 0 && ids.length > 0, ids };
+    const splitM = {}; let sum = 0, bad = false;
+    ids.forEach(id => { const m = toMinor(F.inputs[id]); if (m == null) return; if (isNaN(m)) { bad = true; return; } if (m > 0) splitM[id] = m; sum += m; });
+    const split = F.cur === "AED" ? convertSplit(splitM, totalS, rate()) : splitM;
+    return { totalM, totalS, splitM, split, sum, bad, ok: totalS > 0 && ids.length > 0 && !bad && sum === totalM, ids };
+  }
+  function drawSplit() {
+    const box = $("#f-split", sh.body); if (!box) return;
+    const r = compute();
+    box.innerHTML = USERS.map(u => { const on = F.participants.includes(u.id); return `<div class="who-row"><button class="tick ${on ? "on" : ""}" data-part="${u.id}" aria-pressed="${on}" aria-label="Include ${esc(u.name)}">${on ? CHECK : ""}</button><span class="cell-main" data-part="${u.id}"><span class="cell-title">${esc(u.name)}${u.id === S.me ? ` <span class="muted small">(you)</span>` : ""}</span></span><span class="share">${!on ? `<span class="muted small">Not included</span>` : F.custom ? `<input type="text" inputmode="${F.cur === "AED" ? "decimal" : "numeric"}" data-in="${u.id}" value="${esc(F.inputs[u.id] ?? "")}" placeholder="0" aria-label="${esc(u.name)}'s amount in ${F.cur}">` : r.totalS ? uzs(r.split[u.id] || 0) : "—"}</span></div>`; }).join("");
+    sh.body.querySelectorAll("[data-x=everyone],[data-x=just-me]").forEach(b => b.setAttribute("aria-pressed", b.dataset.x === "everyone" ? F.participants.length === USERS.length : F.participants.length === 1 && F.participants[0] === S.me));
+    updateMsg(r);
+  }
+  function updateMsg(r = compute()) {
+    const conv = $("#f-conv", sh.body);
+    if (conv) conv.textContent = !r.totalS ? (F.cur === "AED" ? `1 AED = ${nf0.format(rate())} UZS` : "") : F.cur === "AED" ? `= ${uzs(r.totalS)} at ${nf0.format(rate())}` : aedOf(r.totalS);
+    const msg = $("#f-split-msg", sh.body); if (!msg) return;
+    if (!r.ids.length) { msg.innerHTML = `<span class="neg">Choose at least one person.</span>`; return; }
+    if (!F.custom) { msg.innerHTML = r.totalS ? `<span class="muted">${r.ids.length === 1 ? `All ${uzs(r.totalS)} for ${esc(r.ids[0] === S.me ? "you" : nameOf(r.ids[0]))}` : `${uzs(r.split[r.ids[r.ids.length - 1]] || 0)} each · ${r.ids.length} people`}</span>` : ""; return; }
+    if (!r.totalM) { msg.innerHTML = `<span class="muted">Enter the total amount first.</span>`; return; }
+    const diff = r.totalM - (r.sum || 0);
+    msg.innerHTML = r.bad ? `<span class="neg">Amounts must be numbers.</span>` : diff === 0 ? `<span class="pos">✓ Adds up to ${minorTxt(r.totalM)}</span>` : diff > 0 ? `<span class="neg">${minorTxt(diff)} left to split</span>` : `<span class="neg">${minorTxt(-diff)} too much</span>`;
+  }
+  function drawSplitShares() { const r = compute(); sh.body.querySelectorAll("#f-split .who-row").forEach((row, i) => { const id = USERS[i].id, s = row.querySelector(".share"); if (F.participants.includes(id)) s.textContent = r.totalS ? uzs(r.split[id] || 0) : "—"; }); updateMsg(r); }
+  const cleanTyped = v => F.cur === "AED" ? v.replace(/[^\d.]/g, "").replace(/(\..*)\./g, "$1") : groupDigits(v);
+  sh.body.addEventListener("input", ev => {
+    const el = ev.target;
+    if (el.id === "f-amount") { F.amount = cleanTyped(el.value); if (F.amount !== el.value) el.value = F.amount; if (F.custom) updateMsg(); else drawSplitShares(); }
+    if (el.id === "f-desc") F.description = el.value;
+    if (el.id === "f-date") F.date = el.value;
+    if (el.dataset.in) { const v = cleanTyped(el.value); if (v !== el.value) el.value = v; F.inputs[el.dataset.in] = v; updateMsg(); }
+  });
+  function fillCustom() { const r = compute(); F.inputs = {}; const eq = equalSplit(r.totalM, r.ids); r.ids.forEach(id => F.inputs[id] = !r.totalM ? "" : F.cur === "AED" ? String((eq[id] || 0) / 100) : groupDigits(eq[id] || 0)); }
+  sh.body.addEventListener("change", ev => {
+    if (ev.target.id === "f-custom") {
+      F.custom = ev.target.checked;
+      if (F.custom) fillCustom();
+      $("#f-mode", sh.body).textContent = F.custom ? "custom amounts" : "split equally";
+      drawSplit();
+    }
+  });
+  sh.body.addEventListener("click", ev => {
+    const t = ev.target.closest("[data-cat],[data-part],[data-x]"); if (!t) return;
+    if (t.dataset.cat) { F.category = t.dataset.cat; sh.body.querySelectorAll("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b === t)); return; }
+    if (t.dataset.part) { const id = t.dataset.part; F.participants = F.participants.includes(id) ? F.participants.filter(x => x !== id) : [...F.participants, id]; if (F.custom && F.inputs[id] == null) F.inputs[id] = ""; drawSplit(); return; }
+    const x = t.dataset.x;
+    if (x === "cur" && t.dataset.v !== F.cur) {
+      F.cur = t.dataset.v; lsSet(LS.cur, F.cur);
+      F.amount = F.cur === "AED" ? F.amount.replace(/,/g, "") : groupDigits(String(F.amount).split(".")[0]);
+      if (F.custom) fillCustom();
+      draw(); return;
+    }
+    if (x === "everyone" || x === "just-me") { F.participants = x === "everyone" ? USERS.map(u => u.id) : [S.me]; if (F.custom) fillCustom(); drawSplit(); return; }
+    if (x === "new-cat") { addingCat = !addingCat; draw(); const n = $("#nc-name", sh.body); if (n) n.focus(); }
+    if (x === "save-cat") {
+      const name = ($("#nc-name", sh.body).value || "").trim(), emoji = ($("#nc-emoji", sh.body).value || "").trim() || "🏷️";
+      if (!name) { toast("Type a name for the category.", "bad"); return; }
+      const existingCat = cats().find(c => c.label.toLowerCase() === name.toLowerCase());
+      if (existingCat) F.category = existingCat.id;
+      else { const c = { id: "c-" + newId(), label: name, emoji: [...emoji].slice(0, 2).join("") }; S.customCats = [...S.customCats, c]; Store.saveCats(S.customCats).catch(() => toast("Couldn't save the category.", "bad")); F.category = c.id; }
+      addingCat = false; draw();
+    }
+    if (x === "save") save();
+  });
+  sh.onRight = save;
+  function save() {
+    const err = $("#f-err", sh.body), amount = num(F.amount);
+    const fail = m => { err.textContent = m; err.scrollIntoView({ block: "center", behavior: "smooth" }); };
+    if (existing && existing.createdBy !== S.me) return fail(`Only ${nameOf(existing.createdBy)} can change this expense.`);
+    if (amount == null) return fail("Enter the amount.");
+    if (isNaN(amount) || amount <= 0) return fail("The amount must be more than 0.");
+    const r = compute();
+    if (r.totalS > 10_000_000_000) return fail("That amount looks too high.");
+    if (!r.totalS) return fail("The amount must be more than 0.");
+    if (!validISO(F.date)) return fail("Choose a date.");
+    if (!r.ids.length) return fail("Choose who it's for.");
+    if (F.custom && r.bad) return fail("The split amounts must be numbers.");
+    if (F.custom && r.sum !== r.totalM) return fail(`The split must add up to ${minorTxt(r.totalM)}. ${r.sum < r.totalM ? minorTxt(r.totalM - r.sum) + " is left." : minorTxt(r.sum - r.totalM) + " too much."}`);
+    const c = catOf(F.category);
+    const obj = {
+      type: "expense", amountS: r.totalS, description: String(F.description || "").trim() || c.label,
+      category: c.id, date: F.date, paidBy: existing ? existing.paidBy : S.me, participants: r.ids, split: r.split, splitMode: F.custom ? "custom" : "equal",
+      orig: F.cur === "AED" ? { cur: "AED", amountF: r.totalM, rate: rate(), splitF: r.splitM } : null,
+      createdBy: existing ? existing.createdBy : S.me, createdAt: existing ? existing.createdAt || Store.ts() : Store.ts(),
+      updatedBy: S.me, updatedAt: Store.ts(), createdMs: existing ? existing.createdMs || Date.now() : Date.now()
+    };
+    lsSet(LS.cat, c.id);
+    const others = r.ids.filter(id => id !== S.me);
+    Store.save(F.id, obj)
+      .then(() => { if (!existing && others.length) notifyOthers({ kind: "expense", id: F.id, amountS: obj.amountS, description: obj.description, emoji: c.emoji, shares: obj.split }); })
+      .catch(e => toast(e && e.code === "permission-denied" ? (existing ? "Only the person who added this expense can change it." : "This phone isn't allowed to add expenses. Close Uzbek Boys and open it again.") : "Couldn't save. Try again.", "bad", 5000));
+    SHEETS.slice().forEach(s => s.close());
+    toast(S.online || S.demo ? (existing ? "Expense updated" : "Expense added") : "Saved on this phone. It syncs when you're back online.");
+  }
+  draw();
+  if (!existing) { const a = $("#f-amount", sh.body); a.focus({ preventScroll: true }); }
+}
+
+/* ============ Exchange rate ============ */
+function openRate() {
+  const sh = openSheet({ title: "Exchange rate", short: true, right: "Save" });
+  sh.body.innerHTML = `<p class="muted" style="text-align:center">How many som for 1 dirham? It changes the AED amounts shown for everyone. Saved expenses keep their UZS amounts.</p>
+    <div class="amount"><div class="amount-row"><span class="muted" style="font-weight:700">1 AED =</span><input id="r-rate" type="text" inputmode="numeric" value="${esc(groupDigits(S.rate))}" aria-label="UZS for 1 AED"><span class="muted" style="font-weight:700">UZS</span></div></div>
+    <p class="err" id="r-err"></p><button class="btn primary" data-x="save">Save rate</button>`;
+  const inp = $("#r-rate", sh.body);
+  inp.addEventListener("input", () => { const v = groupDigits(inp.value); if (v !== inp.value) inp.value = v; });
+  const save = () => {
+    const v = num(inp.value);
+    if (!v || isNaN(v) || v < 100 || v > 100000) { $("#r-err", sh.body).textContent = "Enter a rate between 100 and 100,000."; return; }
+    Store.saveRate(Math.round(v)).catch(() => toast("Couldn't save the rate. Try again.", "bad"));
+    S.rate = Math.round(v); sh.close(); render(); toast(`Rate saved: 1 AED = ${nf0.format(S.rate)} UZS`);
+  };
+  sh.onRight = save; $("[data-x=save]", sh.body).onclick = save;
+}
+
+/* ============ Details ============ */
+function openDetail(id) {
+  const sh = openSheet({ title: "Details", left: "Close" });
+  function draw() {
+    const e = S.expenses.find(x => x.id === id);
+    if (!e) { sh.close(); return; }
+    const pay = !isExpense(e), c = catOf(e.category), to = Object.keys(e.split || {})[0], mine = e.createdBy === S.me;
+    const d = parseISO(e.date), o = e.orig && e.orig.cur === "AED" ? e.orig : null;
+    sh.body.innerHTML = `
+      <div class="detail-top"><span class="emo">${pay ? "💸" : esc(c.emoji)}</span><span class="detail-amt">${uzs(e.amountS)}</span><span class="muted small">${o ? `Entered as ${aedTxt(o.amountF)} at 1 AED = ${nf0.format(o.rate)} UZS` : aedOf(e.amountS)}</span><b>${pay ? `${esc(nameOf(e.paidBy))} paid ${esc(nameOf(to))}` : esc(e.description)}</b><span class="muted small">${pay ? "Payment" : esc(c.label)} · ${dayLabel(e.date)} ${d.getFullYear()}</span></div>
+      ${pay ? "" : `<section><div class="cap">Paid by</div><div class="group"><div class="kv"><span>${esc(nameOf(e.paidBy))}</span><b>${uzs(e.amountS)}</b></div></div></section>
+      <section><div class="cap">${Object.keys(e.split || {}).length === 1 ? "For" : `Split ${e.splitMode === "custom" ? "(custom)" : "equally"}`}</div><div class="group">${USERS.map(u => `<div class="kv"><span>${esc(u.name)}</span>${(e.split || {})[u.id] ? `<b>${uzs(e.split[u.id])}</b>` : `<span class="muted small">Not included</span>`}</div>`).join("")}</div></section>`}
+      <p class="muted small" style="text-align:center">Added by ${esc(nameOf(e.createdBy))}${e.updatedBy && e.updatedBy !== e.createdBy ? ` · edited by ${esc(nameOf(e.updatedBy))}` : ""}</p>
+      ${mine ? `<div class="row2">${pay ? "" : `<button class="btn" data-x="edit">Edit</button>`}<button class="btn danger" data-x="delete" ${pay ? 'style="grid-column:1/-1"' : ""}>Delete</button></div>`
+        : `<p class="card muted small" style="text-align:center">🔒 Only ${esc(nameOf(e.createdBy))} can change or delete this ${pay ? "payment" : "expense"}.</p>`}`;
+  }
+  sh.body.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-x]"); if (!b) return;
+    const e = S.expenses.find(x => x.id === id); if (!e || e.createdBy !== S.me) return;
+    if (b.dataset.x === "edit") openForm(e);
+    if (b.dataset.x === "delete") confirmSheet(isExpense(e) ? "Delete this expense?" : "Delete this payment?", "Everyone's balance updates straight away.", "Delete", true, () => {
+      Store.remove(id).catch(err => toast(err && err.code === "permission-denied" ? "Only the person who added it can delete it." : "Couldn't delete. Try again.", "bad", 5000));
+      sh.close(); toast(isExpense(e) ? "Expense deleted" : "Payment deleted");
+    });
+  });
+  sh.refresh = draw; draw();
+}
+
+/* ============ Mark as paid ============ */
+function markPaid(from, to, s) {
+  if (from !== S.me && to !== S.me) { toast(`Only ${nameOf(from)} or ${nameOf(to)} can mark this as paid.`, "bad"); return; }
+  const text = from === S.me ? `You paid ${esc(nameOf(to))} <b>${uzs(s)}</b>.` : `${esc(nameOf(from))} paid you <b>${uzs(s)}</b>.`;
+  confirmSheet("Mark as paid?", `${text} This clears that debt for everyone.`, "Mark as paid", false, () => {
+    const id = newId();
+    Store.save(id, { type: "payment", amountS: s, description: "Payment", category: "payment", date: todayISO(), paidBy: from, participants: [to], split: { [to]: s }, splitMode: "custom", orig: null, createdBy: S.me, createdAt: Store.ts(), updatedBy: S.me, updatedAt: Store.ts(), createdMs: Date.now() })
+      .then(() => notifyOthers({ kind: "payment", id, from, to, amountS: s }))
+      .catch(e => toast(e && e.code === "permission-denied" ? "Only the two people in a payment can record it." : "Couldn't save the payment. Try again.", "bad", 5000));
+    toast(`${nameOf(from)} → ${nameOf(to)} marked as paid`);
+  });
+}
+
+/* ============ Check sync ============ */
+// Reconnects, then shows what Firebase itself has, so two phones can be compared side by side.
+async function checkSync() {
+  const sh = openSheet({ title: "Check sync", left: "Close" });
+  sh.body.innerHTML = `<div class="card empty"><span>Reconnecting and checking…</span></div>`;
+  let d;
+  try { d = await Store.diagnose(); } catch (e) { d = { server: (e && (e.code || e.message)) || "error" }; }
+  if (d.device === "missing" && S.me) { const p = await Store.register(S.me).catch(() => null); if (p) { d.device = p; d.fixed = true; if (p !== S.me) adopt(p); } }
+  const good = v => `<b class="pos">✓ ${v}</b>`, bad = v => `<b class="neg">✗ ${esc(v)}</b>`;
+  const newest = S.expenses.slice().sort((a, b) => (b.createdMs || 0) - (a.createdMs || 0))[0];
+  const row = (k, v) => `<div class="kv"><span>${k}</span><span style="text-align:right">${v}</span></div>`;
+  sh.body.innerHTML = `
+    <div class="group">
+      ${row("App version", esc(VERSION))}
+      ${row("This phone", esc(nameOf(S.me)))}
+      ${row("Trip code ends in", `<b>…${esc(String(S.code || "").slice(-4))}</b>`)}
+    </div>
+    <div class="group">
+      ${row("Connection to Firebase", d.server === "ok" ? good("Connected") : bad(d.server))}
+      ${row("Saved in Firebase as", USER[d.device] ? good(esc(nameOf(d.device)) + (d.fixed ? " (fixed now)" : "")) : bad(d.device || "unknown"))}
+      ${row("Entries in Firebase", typeof d.serverCount === "number" ? `<b>${d.serverCount}</b>` : bad(d.serverCount || "unknown"))}
+      ${row("Entries on this phone", `<b>${S.expenses.length}</b>`)}
+      ${row("Waiting to upload", d.waiting === 0 ? good("Nothing") : bad(d.waiting + (d.waiting === "stuck" ? "" : " entries")))}
+      ${row("Notifications", { on: good("On"), off: "Off", denied: bad("Blocked"), "ios-browser": "Open from Home Screen", unsupported: "Not available", none: "—" }[S.push] || "—")}
+    </div>
+    ${newest ? `<div class="group">${row("Newest entry", `<b>${esc(newest.description || catOf(newest.category).label)}</b> · ${esc(nameOf(newest.createdBy))} · ${uzs(newest.amountS)}`)}</div>` : ""}
+    <p class="muted small" style="padding:0 4px">On every phone the code ending, the number of entries and the newest entry should be the same. If something is red, send a screenshot of this screen.</p>`;
+}
+
+/* ============ Trip code ============ */
+const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const cleanCode = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const prettyCode = c => c.match(/.{1,4}/g).join("-");
+function makeCode() { const a = new Uint32Array(20); crypto.getRandomValues(a); return Array.from(a, n => CODE_CHARS[n % CODE_CHARS.length]).join(""); }
+function shareCode() {
+  const url = location.origin + location.pathname;
+  const text = `Join Uzbek Boys 🇺🇿\n\n1. Open this link in Safari: ${url}\n2. Tap Share → Add to Home Screen\n3. Open Uzbek Boys from your Home Screen and paste this code:\n\n${prettyCode(S.code)}`;
+  if (navigator.share) navigator.share({ text }).catch(() => {});
+  else navigator.clipboard.writeText(text).then(() => toast("Invite copied"), () => toast(prettyCode(S.code)));
+}
+
+/* ============ Events ============ */
+const ACT = {
+  "add": () => openForm(null),
+  "detail": b => openDetail(b.dataset.id),
+  "mark-paid": b => markPaid(b.dataset.from, b.dataset.to, +b.dataset.s),
+  "go-list": () => { S.expTab = "list"; go("expenses"); },
+  "go-summary": () => { S.expTab = "summary"; go("expenses"); },
+  "exp-tab": b => { S.expTab = b.dataset.v; render(); },
+  "pick-user": b => pickUser(b.dataset.id),
+  "check-sync": () => checkSync(),
+  "rate": () => openRate(),
+  "push-on": () => enablePush(),
+  "push-test": () => testPush(),
+  "push-later": () => { lsSet(LS.pushBanner, "1"); render(); },
+  "theme": b => { const v = b.dataset.v; lsSet(LS.theme, v === "system" ? null : v); if (v === "system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", v); render(); },
+  "share-code": () => shareCode(),
+  "demo": () => startDemo(),
+  "paste": async () => { try { const t = await navigator.clipboard.readText(); $("#codeInp").value = t.trim(); } catch (e) { toast("Tap the box and choose Paste instead."); } },
+  "create": () => confirmSheet("Create the trip?", "Only do this once, on the first phone. The others then join with the code you send them.", "Create", false, async () => {
+    const code = makeCode();
+    try { await Store.create(code); S.code = code; lsSet(LS.code, code); await Store.listen(); await settleIdentity(); toast("Trip created. Choose who you are, then send the code from Settings."); }
+    catch (e) { toast(!navigator.onLine ? "You need internet to create the trip." : e && e.code === "permission-denied" ? "Firebase refused this. Publish the new rules first (SETUP.md, step 1)." : "Couldn't create the trip. Check the Firebase setup.", "bad", 6000); }
+  })
+};
+// The notifications switch in Settings (asking for permission straight from the tap, as iPhones require).
+document.addEventListener("change", e => {
+  if (e.target.id !== "push-toggle") return;
+  e.target.disabled = true;
+  if (e.target.checked) enablePush(); else disablePush();
+});
+document.addEventListener("click", e => {
+  const tab = e.target.closest(".tab"); if (tab) { go(tab.dataset.to); return; }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const fn = ACT[b.dataset.act]; if (fn) { e.preventDefault(); fn(b); }
+});
+document.addEventListener("submit", async e => {
+  if (e.target.id !== "joinForm") return;
+  e.preventDefault();
+  const code = cleanCode($("#codeInp").value), err = $("#joinErr"), btn = e.target.querySelector("[type=submit]");
+  if (code.length !== 20) { err.textContent = "That doesn't look like a trip code. It has 20 letters and numbers."; return; }
+  btn.disabled = true; btn.textContent = "Checking…"; err.textContent = "";
+  try {
+    if (!(await Store.check(code))) { err.textContent = "No trip found with that code. Check it and try again."; btn.disabled = false; btn.textContent = "Join the trip"; return; }
+    S.code = code; lsSet(LS.code, code); await Store.listen(); await settleIdentity();
+  } catch (ex) {
+    err.textContent = navigator.onLine ? (ex && ex.code === "permission-denied" ? "Firebase refused this. The new rules may not be published yet (SETUP.md, step 1)." : "Couldn't check the code. Try again in a moment.") : "You need internet to join the first time.";
+    btn.disabled = false; btn.textContent = "Join the trip";
+  }
+});
+
+/* ============ Start ============ */
+async function boot() {
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
+  let cfg = null;
+  try { const m = await import("./config.js"); cfg = m.firebaseConfig; PUSH = m.pushConfig && m.pushConfig.url && m.pushConfig.key ? m.pushConfig : null; } catch (e) {}
+  if (!cfg || !cfg.apiKey || /PASTE/.test(cfg.apiKey + cfg.projectId)) { S.phase = "setup"; render(); return; }
+  try { await startFirebase(cfg); }
+  catch (e) { $("#main").innerHTML = `<div class="onb">${brandHead("", "Uzbek Boys couldn't load. Check your internet connection and open it again.")}</div>`; return; }
+  if (!S.code) { S.phase = "join"; render(); return; }
+  Store.listen().catch(() => {});
+  await settleIdentity();
+}
+// Back on screen (iPhone apps can stay open in the background for days): reconnect and check again.
+let hiddenAt = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") { hiddenAt = Date.now(); return; }
+  if (S.phase !== "app") return;
+  refreshPushState(); checkDevice();
+  if (!S.demo && Store && Store.reconnect && Date.now() - hiddenAt > 2000) Store.reconnect();
+});
+window.addEventListener("online", () => { if (S.phase === "app") { checkDevice(); if (!S.demo && Store && Store.reconnect) Store.reconnect(); } });
+boot();
+</script>
+</body>
+</html>

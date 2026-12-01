@@ -66,3 +66,19 @@ npm run test:rules   # firestore.rules + the app in Chromium (3 phones) on the F
 ```
 The sandbox blocks gstatic.com; the browser test serves the Firebase SDK from `node_modules/firebase`.
 Without Firebase settings, the app offers sample data ("Look around with sample data").
+
+## Uzbek Boys (`uzbek/`)
+A trip copy of Villa 21 for regin, muhavya, fayaz, mohsin, served at `/villa21/uzbek/` with its own
+`sw.js` (scope `uzbek/`), manifest, icons and `config.js`. Villa 21's `sw.js` ignores `/uzbek/` paths.
+- Same Firebase project, Firebase app named "uzbekboys" (own sign-in and cache). Data under
+  `trips/ub-<CODE>/`: `meta/trip`, `meta/categories`, `meta/settings` (`rate`: UZS per AED),
+  `expenses/{id}`, `devices/{uid}`. Rules: the `trips` block in `firestore.rules`.
+- Money in whole som (`amountS`, `split` in som). AED entries are converted when saved and keep
+  `orig` = `{cur:"AED", amountF, rate, splitF}`. AED is shown alongside at the shared rate.
+- No months: everything is the whole trip. Home shows the person's spend (own purchases + shares of
+  splits), balance, pairwise debts. No funny messages.
+- Notifications: Supabase function `trip-notify`, table `trip_push`, fingerprint
+  SHA-256 of `"uzbekboys:" + code`. Expenses notify only the other people in the split; payments
+  notify only the other person; "just me" expenses notify nobody (the app doesn't even call it).
+- `npm run test:uzbek`: four phones in Chromium against a stand-in Firebase (tests/e2e/fake-firebase.mjs);
+  `tests/rules/trip-rules.test.mjs` checks the real rules on the emulator.
