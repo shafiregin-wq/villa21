@@ -1,7 +1,7 @@
 // Villa 21 service worker: keeps the app itself available offline, and shows push notifications
 // (sent by the Supabase Edge Function "villa-notify") when someone else adds an expense or payment.
 // Expense data is synced by Firebase, which has its own offline storage; its network calls are never cached here.
-const VERSION = "villa21-v8";
+const VERSION = "villa21-v9";
 const SHELL = ["./", "./index.html", "./config.js", "./manifest.webmanifest", "./logo.png", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 const LIVE = /(firestore|identitytoolkit|securetoken|firebaseinstallations|firebaselogging)\.googleapis\.com$/;
 
@@ -25,6 +25,8 @@ self.addEventListener("fetch", event => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (LIVE.test(url.hostname)) return;
+  // Uzbek Boys lives in its own folder with its own worker: never answer or cache its pages here.
+  if (url.origin === self.location.origin && url.pathname.includes("/uzbek/")) return;
 
   // The app page and its settings: newest from the network (no-cache: GitHub Pages lets browsers
   // keep a copy for 10 minutes, which delayed updates), saved copy when offline.

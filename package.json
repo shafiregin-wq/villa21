@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "test:rules": "firebase emulators:exec --only firestore,auth --project demo-villa21 \"node --test --test-concurrency=1 tests/rules/*.test.mjs tests/e2e/*.test.mjs\""
+    "test:rules": "firebase emulators:exec --only firestore,auth --project demo-villa21 \"node --test --test-concurrency=1 tests/rules/*.test.mjs tests/e2e/app.test.mjs\"",
+    "test:uzbek": "node --test tests/e2e/uzbek.test.mjs"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "3.0.4",
